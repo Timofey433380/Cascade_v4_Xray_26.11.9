@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="title desc">
+  <title id="title">Где стоят серверы каскада и как они называются</title>
+  <desc id="desc">Телефон подключается только ко входу. Вход сам открывает российские сайты и передаёт остальной трафик на выбранный выход.</desc>
+  <rect width="920" height="420" fill="#f6f3ec"/>
+  <text x="32" y="42" font-family="Arial, sans-serif" font-size="22" fill="#1d1a16">Каскад: телефон знает только вход</text>
+  <text x="32" y="68" font-family="Arial, sans-serif" font-size="14" fill="#5c564c">Имена ниже учебные. Свои адреса и имена подставьте на их место.</text>
+
+  <rect x="32" y="150" width="180" height="120" rx="12" fill="#ffffff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="122" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1d1a16">Телефон</text>
+  <text x="122" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">приложение INCY</text>
+  <text x="122" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">клиентская ссылка</text>
+
+  <path d="M212 210 H292" stroke="#1d1a16" stroke-width="2" fill="none"/>
+  <polygon points="292,210 280,204 280,216" fill="#1d1a16"/>
+  <text x="252" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5c564c">порт 443</text>
+
+  <rect x="300" y="118" width="250" height="184" rx="12" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+  <text x="425" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1f4e79">Вход</text>
+  <text x="425" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#1d1a16">сервер, куда входит телефон</text>
+  <text x="425" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#1d1a16">адрес: IP_ВХОДА</text>
+  <text x="425" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">сайты .ru, .su, .рф</text>
+  <text x="425" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">открывает сам</text>
+  <text x="425" y="282" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">здесь живут ключи</text>
+
+  <path d="M550 168 H640" stroke="#1d1a16" stroke-width="2" fill="none"/>
+  <polygon points="640,168 628,162 628,174" fill="#1d1a16"/>
+  <path d="M550 252 H640" stroke="#1d1a16" stroke-width="2" fill="none"/>
+  <polygon points="640,252 628,246 628,258" fill="#1d1a16"/>
+
+  <rect x="648" y="108" width="240" height="100" rx="12" fill="#ffffff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="768" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1d1a16">Выход 1</text>
+  <text x="768" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#1d1a16">общий выход</text>
+  <text x="768" y="194" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">адрес: IP_ВЫХОДА_1</text>
+
+  <rect x="648" y="228" width="240" height="100" rx="12" fill="#ffffff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="768" y="266" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1d1a16">Выход 2</text>
+  <text x="768" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#1d1a16">ещё один выход</text>
+  <text x="768" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">адрес: IP_ВЫХОДА_2</text>
+
+  <text x="32" y="372" font-family="Arial, sans-serif" font-size="14" fill="#1d1a16">Зарубежный сайт открывается с адреса того выхода, на который ведёт выбранный ключ.</text>
+  <text x="32" y="396" font-family="Arial, sans-serif" font-size="14" fill="#1d1a16">Выход 2 можно не ставить в первый день. Его добавляют позже, вход при этом не переустанавливают.</text>
+</svg>

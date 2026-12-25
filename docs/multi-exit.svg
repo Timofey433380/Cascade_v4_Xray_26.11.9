@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-labelledby="title desc">
+  <title id="title">Несколько выходов на одном входе</title>
+  <desc id="desc">Каждый ключ ведёт на свой выход. Телефон по-прежнему подключается только ко входу.</desc>
+  <rect width="920" height="390" fill="#f6f3ec"/>
+  <text x="32" y="40" font-family="Arial, sans-serif" font-size="22" fill="#1d1a16">Один вход, несколько выходов</text>
+  <text x="32" y="66" font-family="Arial, sans-serif" font-size="14" fill="#5c564c">Ключ выбирает выход. Адрес входа во всех клиентских ссылках один и тот же.</text>
+
+  <rect x="32" y="96" width="250" height="78" rx="12" fill="#ffffff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="157" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1d1a16">Ключ phone-home</text>
+  <text x="157" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">создан командой keys.sh add</text>
+
+  <rect x="32" y="190" width="250" height="78" rx="12" fill="#ffffff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="157" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1d1a16">Ключ exit-north</text>
+  <text x="157" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">создан вместе с новым выходом</text>
+
+  <rect x="32" y="284" width="250" height="78" rx="12" fill="#ffffff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="157" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1d1a16">Ключ exit-south</text>
+  <text x="157" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">создан вместе с новым выходом</text>
+
+  <rect x="360" y="168" width="200" height="120" rx="12" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+  <text x="460" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1f4e79">Вход</text>
+  <text x="460" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">IP_ВХОДА</text>
+
+  <path d="M282 135 C320 135 320 200 360 200" stroke="#1d1a16" stroke-width="2" fill="none"/>
+  <path d="M282 229 H360" stroke="#1d1a16" stroke-width="2"/>
+  <path d="M282 323 C320 323 320 256 360 256" stroke="#1d1a16" stroke-width="2" fill="none"/>
+
+  <path d="M560 200 C600 200 600 128 640 128" stroke="#1d1a16" stroke-width="2" fill="none"/>
+  <polygon points="640,128 628,122 628,134" fill="#1d1a16"/>
+  <path d="M560 228 H640" stroke="#1d1a16" stroke-width="2"/>
+  <polygon points="640,228 628,222 628,234" fill="#1d1a16"/>
+  <path d="M560 256 C600 256 600 328 640 328" stroke="#1d1a16" stroke-width="2" fill="none"/>
+  <polygon points="640,328 628,322 628,334" fill="#1d1a16"/>
+
+  <rect x="648" y="96" width="240" height="64" rx="12" fill="#ffffff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="768" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1d1a16">Выход exit-main</text>
+  <text x="768" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">общий, задан при установке входа</text>
+
+  <rect x="648" y="196" width="240" height="64" rx="12" fill="#ffffff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="768" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1d1a16">Выход exit-north</text>
+  <text x="768" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">добавлен позже</text>
+
+  <rect x="648" y="296" width="240" height="64" rx="12" fill="#ffffff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="768" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1d1a16">Выход exit-south</text>
+  <text x="768" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5c564c">добавлен позже</text>
+</svg>
