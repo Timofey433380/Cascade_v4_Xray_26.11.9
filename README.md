@@ -113,7 +113,7 @@ bash /root/cascade/exit.sh
 Шаблон, без ключей:
 
 ```text
-vless://<uuid>@<ipv4-выхода>:<порт>?security=reality&sni=github.com&fp=firefox&pbk=<публичный-ключ>&sid=<short-id>&spx=%2F&type=tcp&flow=xtls-rprx-vision&encryption=none#<имя>
+vless://<uuid>@<ipv4-выхода>:<порт>?security=reality&sni=github.com&fp=firefox&pbk=<публичный-ключ>&sid=<short-id>&spx=/&type=tcp&flow=xtls-rprx-vision&encryption=none#<имя>
 ```
 
 Ссылку принимают только как одну строку ASCII.
@@ -157,7 +157,7 @@ keys.sh add ИМЯ
 Ссылку видно на сервере, в терминале. В репозиторий, в пример на этой странице и в журнал установки готовые ключи не попадают. Шаблон клиентской ссылки:
 
 ```text
-vless://<uuid>@<ipv4-входа>:<порт>?security=reality&path=%2F&host=&mode=auto&sni=github.com&fp=firefox&pbk=<публичный-ключ>&sid=<short-id>&spx=%2F&type=xhttp&encryption=none#<имя>
+vless://<uuid>@<ipv4-входа>:<порт>?security=reality&path=%2F&host=&mode=auto&sni=github.com&fp=firefox&pbk=<публичный-ключ>&sid=<short-id>&spx=/&type=xhttp&encryption=none#<имя>
 ```
 
 Поля `flow` в ней нет.

@@ -239,7 +239,7 @@ def build_client_link(
     query = (
         "security=reality&path=%2F&host=&mode=auto"
         f"&sni={SNI}&fp={FINGERPRINT}&pbk={public_key}&sid={short_id}"
-        "&spx=%2F&type=xhttp&encryption=none"
+        "&spx=/&type=xhttp&encryption=none"
     )
     if "flow=" in query:
         raise CascadeError("в клиентской ссылке flow должен остаться пустым")
@@ -261,7 +261,7 @@ def build_exit_link(
     require_port(port)
     query = (
         f"security=reality&sni={SNI}&fp={FINGERPRINT}&pbk={public_key}"
-        f"&sid={short_id}&spx=%2F&type=tcp&flow={FLOW_VISION}&encryption=none"
+        f"&sid={short_id}&spx=/&type=tcp&flow={FLOW_VISION}&encryption=none"
     )
     return f"vless://{client_uuid}@{exit_ipv4}:{port}?{query}#{name}"
 
