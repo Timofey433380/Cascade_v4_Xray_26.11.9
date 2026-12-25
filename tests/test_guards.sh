@@ -42,4 +42,26 @@ for script in entry.sh exit.sh add-exit.sh keys.sh geo-update.sh; do
   bash -n "$ROOT/$script"
 done
 bash -n "$ROOT/lib/common.sh"
+
+asset=$(mktemp -d)
+(
+  umask 077
+  mkdir -p "$asset/share"
+  chmod 755 "$asset/share"
+  install -m 644 /dev/null "$asset/share/geosite.dat"
+)
+mode=$(stat -c '%a' "$asset/share")
+if [[ "$mode" != "755" ]]; then
+  echo "каталог геофайлов остался закрытым: $mode" >&2
+  exit 1
+fi
+rm -rf "$asset"
+if ! grep -q 'chmod 755 "$ASSET"' "$ROOT/geo-update.sh"; then
+  echo "geo-update.sh не открывает каталог геофайлов для службы" >&2
+  exit 1
+fi
+if ! grep -q '/root/exit.link' "$ROOT/exit.sh"; then
+  echo "exit.sh не убирает ссылку после неудачного запуска" >&2
+  exit 1
+fi
 echo "guards ok"

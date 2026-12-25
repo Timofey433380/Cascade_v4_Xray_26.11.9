@@ -88,7 +88,7 @@ systemctl restart xray
 sleep 1
 if ! systemctl is-active --quiet xray; then
   systemctl disable xray >/dev/null 2>&1 || true
-  rm -f "$XRAY_ETC/config.json" "$XRAY_ETC/cascade.json" "$XRAY_ETC/.cascade-installed"
+  rm -f "$XRAY_ETC/config.json" "$XRAY_ETC/cascade.json" "$XRAY_ETC/.cascade-installed" /root/exit.link
   die "служба xray не запустилась. Записанный конфиг убран, машину можно настроить заново."
 fi
 touch "$XRAY_ETC/.cascade-installed"

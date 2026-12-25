@@ -24,6 +24,9 @@ for name in geoip.dat geosite.dat; do
 done
 
 mkdir -p "$ASSET"
+# Установщик ставит umask 077, и mkdir оставляет каталог закрытым.
+# Служба работает от пользователя xray и должна читать geoip.dat и geosite.dat.
+chmod 755 "$ASSET"
 changed=0
 for name in geoip.dat geosite.dat; do
   if [[ ! -f "$ASSET/$name" ]] || ! cmp -s "$tmp/$name" "$ASSET/$name"; then
@@ -31,6 +34,7 @@ for name in geoip.dat geosite.dat; do
     changed=1
   fi
 done
+chmod 644 "$ASSET/geoip.dat" "$ASSET/geosite.dat"
 
 if [[ "$changed" -eq 0 ]]; then
   exit 0
