@@ -115,6 +115,9 @@ class Links(unittest.TestCase):
         parsed = cascade.parse_exit_link(good + "\n")
         self.assertEqual(parsed["address"], EXIT_IP)
         self.assertEqual(parsed["fragment"], "exit")
+        self.assertEqual(parsed["spiderX"], "/")
+        encoded = good.replace("spx=/", "spx=%2F")
+        self.assertEqual(cascade.parse_exit_link(encoded)["spiderX"], "/")
         for bad in (
             good + "\n" + good,
             good + " ещё",
@@ -140,6 +143,8 @@ class Links(unittest.TestCase):
         self.assertNotIn("flow=", link)
         self.assertIn("type=xhttp", link)
         self.assertIn("fp=firefox", link)
+        self.assertIn("spx=/", link)
+        self.assertNotIn("spx=%2F", link)
         self.assertTrue(link.endswith("#Anna"))
         self.assertTrue(link.isascii())
         self.assertNotIn("\n", link)
