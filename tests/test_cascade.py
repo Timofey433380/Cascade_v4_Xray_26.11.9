@@ -165,7 +165,7 @@ class Routing(unittest.TestCase):
         state, link = cascade.add_profile(sample_state(), "Anna")
         config = cascade.render_entry_config(state)
         rules = config["routing"]["rules"]
-        self.assertEqual(config["routing"]["domainStrategy"], "IPIfNonMatch")
+        self.assertEqual(config["routing"]["domainStrategy"], "IPOnDemand")
         self.assertEqual(
             config["outbounds"][0]["streamSettings"]["sockopt"]["domainStrategy"],
             "UseIPv4",
