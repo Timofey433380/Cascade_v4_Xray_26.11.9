@@ -470,7 +470,13 @@ def render_entry_config(state: dict) -> dict:
         "log": {"loglevel": "warning"},
         "dns": _dns(),
         "routing": {
-            "domainStrategy": "IPIfNonMatch",
+            # IPIfNonMatch резолвит домен только если ни одно правило не совпало.
+            # Последнее правило network совпадает всегда, поэтому geoip:ru
+            # не видит адрес домена вроде cdn1.ozonusercontent.com.
+            # Сниффинг при routeOnly false подменяет российский IP этим доменом,
+            # и запрос уходит на зарубежный выход. IPOnDemand резолвит домен
+            # на правиле geoip:ru до общего правила.
+            "domainStrategy": "IPOnDemand",
             "rules": routing_rules(state),
         },
         "inbounds": [
@@ -497,8 +503,8 @@ def render_entry_config(state: dict) -> dict:
 
 
 def _assert_entry_config(config: dict, state: dict) -> None:
-    if config["routing"]["domainStrategy"] != "IPIfNonMatch":
-        raise CascadeError("domainStrategy маршрута должен быть IPIfNonMatch")
+    if config["routing"]["domainStrategy"] != "IPOnDemand":
+        raise CascadeError("domainStrategy маршрута должен быть IPOnDemand")
     freedom = next(item for item in config["outbounds"] if item["tag"] == "direct")
     strategy = freedom["streamSettings"]["sockopt"]["domainStrategy"]
     if strategy != "UseIPv4":
@@ -757,6 +763,10 @@ def main(argv: list[str] | None = None) -> None:
     prepare_exit.add_argument("--config-out", required=True)
     prepare_exit.add_argument("--state-out", required=True)
 
+    render_entry = sub.add_parser("render-entry")
+    render_entry.add_argument("--state", required=True)
+    render_entry.add_argument("--config-out", required=True)
+
     prepare_profile = sub.add_parser("prepare-add-profile")
     prepare_profile.add_argument("--state", required=True)
     prepare_profile.add_argument("--name", required=True)
@@ -848,6 +858,10 @@ def main(argv: list[str] | None = None) -> None:
             updated = add_exit(state, args.exit_name, args.profile_name, info)
             dump_json(Path(args.config_out), render_entry_config(updated))
             dump_json(Path(args.state_out), updated)
+            return
+        if args.cmd == "render-entry":
+            state = load_json(Path(args.state))
+            dump_json(Path(args.config_out), render_entry_config(state))
             return
         if args.cmd == "prepare-add-profile":
             state = load_json(Path(args.state))
